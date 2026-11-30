@@ -1,0 +1,19 @@
+# One ngrok process, two URLs (fixes ERR_NGROK_334).
+#
+# 1. Stop any running ngrok (Ctrl+C on the 8000 tunnel).
+# 2. From repo root:
+#      ngrok start --config backend/ngrok.example.yml api web
+# 3. Copy both https URLs from the ngrok UI / terminal:
+#      api → backend/.env APP_URL + Rapyd webhook
+#      web → backend/.env FRONTEND_URL (browse checkout on this URL for Rapyd)
+
+version: "2"
+# authtoken: YOUR_TOKEN   # or set in ~/.config/ngrok/ngrok.yml
+
+tunnels:
+  api:
+    addr: 8000
+    proto: http
+  web:
+    addr: 3000
+    proto: http
